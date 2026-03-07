@@ -12,7 +12,7 @@
 
 **Objetivo General**
 
-- Desarrollar un pryecto fullstack (backend, frontend y bases de datos) robusto que soporte la gestión académica universitaria de manera eficiente y escalable.
+- Desarrollar un proyecto fullstack (backend, frontend y bases de datos) robusto que soporte la gestión académica universitaria de manera eficiente y escalable.
 
 **Objetivos Específicos**
 
@@ -41,7 +41,7 @@
 
 ## Tecnologías y Herramientas (Tech Stack)
 
-- **Backend**: Spring initializr, Java 21, Spring Data JPA, Lombok.
+- **Backend**: Spring initializr, Spring web, Spring boot Devtools, Java 21, Spring Data JPA, Lombok.
 - **Frontend**: React + Vite + Tailwind.
 - **Base de datos**: PostgreSQL en producción, H2 en desarrollo inicial.
 - **Otras herramientas**: Git, GitHub, Postman.
@@ -52,13 +52,106 @@
 
 | Nombre            | Rol principal                  | Usuario GitHub                    |
 |-------------------|--------------------------------|-----------------------------------|
-| Sergio Atehortua  | Líder / Backend                | salejandro.atehortua@udea.edu.co  |
-| Alison Díaz       | Frontend Lead                  | alinson_04@hotmail.com            |
-| Jeison ossa       | Backend / Base de datos        | @yeisonossa3010@gmail.com         |
+| Sergio Atehortua  | Líder / Backend                | @SaatehortuapDev                  |
+| Alison Díaz       | Frontend Lead                  | @alrago24                         |
+| Jeison ossa       | Backend / Base de datos        | @ASLAN-git10                      |
 
 ---
 
 ## Diagrama de Clases del Dominio (v1)
 
-![Diagrama de Dominion v1](/doc/diagrama-dominio-v1.png)
+![Diagrama de Dominion v1](doc/diagrama-dominio-v1.png)
 
+## ⚙️ Instrucciones de Instalación y Ejecución (para desarrolladores)
+
+### Prerrequisitos
+
+Asegúrate de tener instalado lo siguiente antes de ejecutar el proyecto:
+
+- [Java JDK 17+](https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html) (o la versión compatible con el proyecto)
+- [Maven 3.8+](https://maven.apache.org/download.cgi) o usar el wrapper incluido (`./mvnw`)
+- [Git](https://git-scm.com/)
+
+Puedes verificar las versiones con:
+
+```bash
+java -version
+mvn -version
+```
+
+---
+
+### 1. Clonar el repositorio
+
+```bash
+git clone https://github.com/tu-usuario/tu-repositorio.git
+cd tu-repositorio
+```
+
+---
+
+### 2. Configurar variables de entorno (si aplica)
+
+Copia el archivo de ejemplo y ajusta los valores según tu entorno local:
+
+```bash
+cp .env.example .env
+```
+
+> Edita el archivo `.env` con tus credenciales de base de datos u otras variables necesarias.
+
+---
+
+### 3. Compilar el proyecto
+
+```bash
+./mvnw clean install
+```
+
+O si tienes Maven instalado globalmente:
+
+```bash
+mvn clean install
+```
+
+---
+
+### 4. Ejecutar la aplicación
+
+```bash
+./mvnw spring-boot:run
+```
+
+O alternativamente, ejecuta el `.jar` generado:
+
+```bash
+java -jar target/nombre-del-proyecto-0.0.1-SNAPSHOT.jar
+```
+
+---
+
+### 5. Verificar que la aplicación está corriendo
+
+Abre tu navegador o usa `curl` para verificar:
+
+```
+http://localhost:8080
+```
+
+> El puerto por defecto es `8080`. Si lo cambiaste en `application.properties`, ajusta la URL.
+
+---
+
+### 6. Ejecutar las pruebas
+
+```bash
+./mvnw test
+```
+
+---
+
+### Notas adicionales
+
+- La configuración principal se encuentra en `src/main/resources/application.properties` (o `application.yml`).
+- Si usas una base de datos, asegúrate de que esté corriendo antes de iniciar la aplicación.
+- Para perfiles específicos (dev, prod), usa: `./mvnw spring-boot:run -Dspring-boot.run.profiles=dev`
