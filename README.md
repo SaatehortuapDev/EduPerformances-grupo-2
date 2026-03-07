@@ -60,7 +60,30 @@
 
 ## Diagrama de Clases del Dominio (v1)
 
-![Diagrama de Dominion v1](doc/diagrama-dominio-v1.png)
+![Diagrama de Dominion v1](docs/diagrama-dominio-v1.png)
+
+El sistema de gestión académica está compuesto por las siguientes tablas y relaciones:
+Tablas principales
+
+usuario — Tabla central del sistema. Almacena datos personales como nombre, apellido, email, edad y referencia a un perfil (perfil_id).
+perfiles — Complementa al usuario con información adicional como dirección y teléfono.
+estudiantes — Representa a los usuarios con rol de estudiante, vinculados mediante usuario_id.
+profesores — Representa a los usuarios con rol de profesor, vinculados mediante usuario_id.
+cursos — Contiene los cursos disponibles (nombre, descripción) y está asociado a un usuario creador/responsable.
+
+# Tablas de relación y seguimiento
+
+estudiante_curso — Tabla pivote que relaciona estudiantes con los cursos en los que están inscritos.
+profesor_curso — Tabla pivote que relaciona profesores con los cursos que imparten.
+calificaciones — Registra la nota obtenida por cada estudiante en cada curso.
+asistencias — Registra la asistencia de cada estudiante por curso, incluyendo fecha y estado de presencia.
+
+# Relaciones clave
+
+Un usuario puede ser estudiante o profesor, y tiene un perfil asociado.
+Un estudiante puede inscribirse en múltiples cursos a través de estudiante_curso.
+Un profesor puede impartir múltiples cursos a través de profesor_curso.
+Cada curso puede tener múltiples registros de calificaciones y asistencias por estudiante.
 
 ## ⚙️ Instrucciones de Instalación y Ejecución (para desarrolladores)
 
@@ -84,7 +107,7 @@ mvn -version
 ### 1. Clonar el repositorio
 
 ```bash
-git clone https://github.com/tu-usuario/tu-repositorio.git
+git clone https://github.com/SaatehortuapDev/EduPerformances-grupo-2.git
 cd tu-repositorio
 ```
 
@@ -144,9 +167,27 @@ http://localhost:8080
 
 ### 6. Ejecutar las pruebas
 
-```bash
-./mvnw test
-```
+# Configuración de Base de Datos
+
+Configura la base de datos en src/main/resources/application-dev.properties.
+H2 (en memoria — para desarrollo/pruebas)
+propertiesspring.datasource.url=jdbc:h2:mem:testdb
+spring.datasource.driver-class-name=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=
+spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
+spring.h2.console.enabled=true
+
+# PostgreSQL (para producción)
+
+propertiesspring.datasource.url=jdbc:postgresql://localhost:5432/nombre_base_datos
+spring.datasource.username=tu_usuario
+spring.datasource.password=tu_contraseña
+spring.datasource.driver-class-name=org.postgresql.Driver
+spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.hibernate.ddl-auto=update
+
+Reemplaza nombre_base_datos, tu_usuario y tu_contraseña con tus credenciales reales. No subas este archivo al repositorio si contiene datos sensibles.
 
 ---
 
